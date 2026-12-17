@@ -54,30 +54,47 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
     var progress = document.getElementById("progress");
     var statusText = document.getElementById("status");
     var retry = document.getElementById("retry");
+    var loadFailed = false;
     function fail(message) {
+      if (loadFailed) return;
+      loadFailed = true;
+      var detail = message && (message.stack || message.message) || String(message);
+      console.error("Deck the Halls startup failed:", detail);
       loading.hidden = false;
       progress.hidden = true;
-      statusText.textContent = "The game could not load. Please try again.\n" + String(message);
+      statusText.textContent = "The game could not load. Please try again.\n" + detail;
       retry.hidden = false;
     }
+    window.addEventListener("error", function (event) {
+      fail(event.error || event.message || "A startup script failed.");
+    });
+    window.addEventListener("unhandledrejection", function (event) {
+      fail(event.reason || "An asynchronous startup task failed.");
+    });
     retry.addEventListener("click", function () { location.reload(); });
     var script = document.createElement("script");
-    script.src = buildUrl + "/1.2.1.loader.js";
+    script.src = buildUrl + "/1.5.0.loader.js";
     script.onerror = function () { fail("Unable to download the game loader."); };
     script.onload = function () {
       try {
       createUnityInstance(canvas, {
-        dataUrl: buildUrl + "/1.2.1.data.br",
-        frameworkUrl: buildUrl + "/1.2.1.framework.js.br",
-        codeUrl: buildUrl + "/1.2.1.wasm.br",
+        dataUrl: buildUrl + "/1.5.0.data.br",
+        frameworkUrl: buildUrl + "/1.5.0.framework.js.br",
+        codeUrl: buildUrl + "/1.5.0.wasm.br",
         streamingAssetsUrl: "StreamingAssets",
+        showBanner: function (message, type) {
+          if (type === "error") fail(message);
+          else console.warn(message);
+        },
         companyName: "Venomous Press",
         productName: "Deck the Halls",
-        productVersion: "1.2.1"
+        productVersion: "1.5.0"
       }, function (value) {
+        if (loadFailed) return;
         progress.value = Math.max(0, Math.min(1, value));
         statusText.textContent = value >= .99 ? "Starting game…" : "Downloading game files… " + Math.round(progress.value * 100) + "%";
       }).then(function (instance) {
+        if (loadFailed) return;
         window.deckTheHallsInstance = instance;
         loading.hidden = true;
         canvas.focus();

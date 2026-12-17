@@ -2,38 +2,38 @@
   "format": 1,
   "files": [
     {
-      "path": "Build/1.2.1.data.br",
-      "size": 320502619,
-      "sha256": "99c7fc4eebcc27177c83b30a6287dcc54e305edac33b80f574bfcea0af91a738",
+      "path": "Build/1.5.0.data.br",
+      "size": 320452225,
+      "sha256": "5e179ac2b795aabda6bebd21886d01dfddc0bfaff66b16539545c16ffb6484dd",
       "storage": [
-        ".parts/99c7fc4eebcc27177c83b30a6287dcc54e305edac33b80f574bfcea0af91a738/0000.part",
-        ".parts/99c7fc4eebcc27177c83b30a6287dcc54e305edac33b80f574bfcea0af91a738/0001.part",
-        ".parts/99c7fc4eebcc27177c83b30a6287dcc54e305edac33b80f574bfcea0af91a738/0002.part",
-        ".parts/99c7fc4eebcc27177c83b30a6287dcc54e305edac33b80f574bfcea0af91a738/0003.part"
+        ".parts/5e179ac2b795aabda6bebd21886d01dfddc0bfaff66b16539545c16ffb6484dd/0000.part",
+        ".parts/5e179ac2b795aabda6bebd21886d01dfddc0bfaff66b16539545c16ffb6484dd/0001.part",
+        ".parts/5e179ac2b795aabda6bebd21886d01dfddc0bfaff66b16539545c16ffb6484dd/0002.part",
+        ".parts/5e179ac2b795aabda6bebd21886d01dfddc0bfaff66b16539545c16ffb6484dd/0003.part"
       ]
     },
     {
-      "path": "Build/1.2.1.framework.js.br",
-      "size": 79933,
-      "sha256": "3c74820fc441b03020cf004fc157b416838235b57fc7593eb247de7323b0430c",
+      "path": "Build/1.5.0.framework.js.br",
+      "size": 79935,
+      "sha256": "c18d087a4067a75aa8d3815c162986165980571aa6015ba310b5bc51a0c4b98e",
       "storage": [
-        "Build/1.2.1.framework.js.br"
+        "Build/1.5.0.framework.js.br"
       ]
     },
     {
-      "path": "Build/1.2.1.loader.js",
+      "path": "Build/1.5.0.loader.js",
       "size": 26982,
-      "sha256": "1e61f1aed7652e1ebc52633164901663c9350178045804e755b33fd763708100",
+      "sha256": "a8918572df2a81b6f155bb79b44e86ac56e4880e34fa5891881009737deff7e1",
       "storage": [
-        "Build/1.2.1.loader.js"
+        "Build/1.5.0.loader.js"
       ]
     },
     {
-      "path": "Build/1.2.1.wasm.br",
-      "size": 8832849,
-      "sha256": "f7d6ff1c51327778adc982c7792719960181a2bca99315f86515ae290f5965f3",
+      "path": "Build/1.5.0.wasm.br",
+      "size": 8826031,
+      "sha256": "3a5546a08d3076f2807c3054fd4ee0d3700e89f94537a038d5ecc9c8dd6b8e6e",
       "storage": [
-        "Build/1.2.1.wasm.br"
+        "Build/1.5.0.wasm.br"
       ]
     },
     {
@@ -119,8 +119,8 @@
     },
     {
       "path": "index.html",
-      "size": 4635,
-      "sha256": "0a5309c183d95b6dac8a63cfc8da2700f88bec637b246d05df9d6c6a07476b33",
+      "size": 5345,
+      "sha256": "4ca3e329dde94141804f1fa6358664f4a11bd340ea21e53380a193660f4c19c8",
       "storage": [
         "index.html"
       ]
