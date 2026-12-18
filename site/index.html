@@ -73,14 +73,14 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
     });
     retry.addEventListener("click", function () { location.reload(); });
     var script = document.createElement("script");
-    script.src = buildUrl + "/1.5.1.loader.js";
+    script.src = buildUrl + "/1.5.2.loader.js";
     script.onerror = function () { fail("Unable to download the game loader."); };
     script.onload = function () {
       try {
       createUnityInstance(canvas, {
-        dataUrl: buildUrl + "/1.5.1.data.br",
-        frameworkUrl: buildUrl + "/1.5.1.framework.js.br",
-        codeUrl: buildUrl + "/1.5.1.wasm.br",
+        dataUrl: buildUrl + "/1.5.2.data.br",
+        frameworkUrl: buildUrl + "/1.5.2.framework.js.br",
+        codeUrl: buildUrl + "/1.5.2.wasm.br",
         streamingAssetsUrl: "StreamingAssets",
         showBanner: function (message, type) {
           if (type === "error") fail(message);
@@ -88,7 +88,7 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
         },
         companyName: "Venomous Press",
         productName: "Deck the Halls",
-        productVersion: "1.5.1"
+        productVersion: "1.5.2"
       }, function (value) {
         if (loadFailed) return;
         progress.value = Math.max(0, Math.min(1, value));
